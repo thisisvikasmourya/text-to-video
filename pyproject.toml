@@ -1,0 +1,29 @@
+[project]
+name = "ai-video"
+version = "0.1.0"
+description = "Turn a topic into a narrated video, with local or online AI"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "kokoro-onnx",
+    "soundfile",
+    "numpy",
+    "pillow",
+    "requests",
+    "python-dotenv",
+    "pyobjc-framework-cocoa>=13.1 ; sys_platform == 'darwin'",
+    "fastapi>=0.165.0",
+    "uvicorn>=0.55.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
