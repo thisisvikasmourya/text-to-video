@@ -1,7 +1,7 @@
 export async function api(path, method = 'GET', body) {
   const r = await fetch('/api' + path, {
     method,
-    headers: { 'x-ai-video': '1', ...(body ? { 'content-type': 'application/json' } : {}) },
+    headers: { 'x-text-to-video': '1', ...(body ? { 'content-type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   })
   const data = await r.json().catch(() => ({}))

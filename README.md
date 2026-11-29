@@ -1,4 +1,4 @@
-# AI Video
+# Text to Video
 
 Type a topic and get a narrated video. AI writes the script, picks matching photos and the voice
 speaks it. Runs with local models through [Ollama](https://ollama.com), or with Claude, OpenAI,
@@ -37,8 +37,8 @@ Gemini, OpenRouter and any OpenAI-compatible service.
 ## Install
 
 ```bash
-git clone <this repository>
-cd ai-video
+git clone https://github.com/thisisvikasmourya/text-to-video.git
+cd text-to-video
 ./setup.sh
 ollama pull qwen3.5:9b-mlx   # only for local AI
 uv run python server.py
@@ -87,7 +87,7 @@ computer. See [SECURITY.md](SECURITY.md).
 |---|---|
 | `make_video.py` | command line |
 | `server.py` | local server for the interface |
-| `ai_video/` | script, photos, voice, rendering and AI services |
+| `text_to_video/` | script, photos, voice, rendering and AI services |
 | `ui/` | React and Vite interface |
 | `tests/` | tests, run with `uv run pytest` |
 

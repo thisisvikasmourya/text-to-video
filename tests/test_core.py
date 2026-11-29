@@ -2,9 +2,9 @@ import os
 
 import pytest
 
-from ai_video import llm, providers
-from ai_video.images import photo_path
-from ai_video.render import _chunks
+from text_to_video import llm, providers
+from text_to_video.images import photo_path
+from text_to_video.render import _chunks
 
 
 def test_script_is_read_from_plain_lines():
@@ -64,8 +64,8 @@ class Answer:
 @pytest.fixture
 def post(monkeypatch):
     """Replaces the network. Give it the answers; it returns the requests."""
-    monkeypatch.setitem(os.environ, "AIVIDEO_OPENAI_KEY", "secret-key-1234")
-    monkeypatch.setitem(os.environ, "AIVIDEO_ANTHROPIC_KEY", "secret-key-1234")
+    monkeypatch.setitem(os.environ, "TEXT_TO_VIDEO_OPENAI_KEY", "secret-key-1234")
+    monkeypatch.setitem(os.environ, "TEXT_TO_VIDEO_ANTHROPIC_KEY", "secret-key-1234")
     monkeypatch.setattr(providers.time, "sleep", lambda s: None)
 
     def use(*answers):
@@ -115,6 +115,6 @@ def test_lasting_problems_stop_at_once_and_hide_the_key(post, answer):
 
 
 def test_missing_key(monkeypatch):
-    monkeypatch.delenv("AIVIDEO_GEMINI_KEY", raising=False)
+    monkeypatch.delenv("TEXT_TO_VIDEO_GEMINI_KEY", raising=False)
     with pytest.raises(providers.ModelError, match="not connected"):
         providers.chat("gemini", "m", "hello")

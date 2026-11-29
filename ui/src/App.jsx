@@ -108,7 +108,7 @@ export default function App() {
   }
 
   const menus = [
-    ['AI Video', [['New Video', () => go({ name: 'new' })], ['Settings…', () => go({ name: 'settings' })], ['Hide Window', () => setWin('hidden')]]],
+    ['Text to Video', [['New Video', () => go({ name: 'new' })], ['Settings…', () => go({ name: 'settings' })], ['Hide Window', () => setWin('hidden')]]],
     ['View', [['Toggle Sidebar', () => setSidebar((s) => !s)], ['Zoom Window', zoom]]],
     ['Appearance', [['Auto', () => setTheme('auto')], ['Light', () => setTheme('light')], ['Dark', () => setTheme('dark')]]],
   ]
@@ -161,7 +161,7 @@ export default function App() {
 
         <section className="content">
           {!status ? null : status.offline
-            ? <div className="page narrow"><h1>Server not running</h1><p className="muted">Run <code>uv run python server.py</code> in the ai-video folder. This page reconnects by itself.</p></div>
+            ? <div className="page narrow"><h1>Server not running</h1><p className="muted">Run <code>uv run python server.py</code> in the text-to-video folder. This page reconnects by itself.</p></div>
             : view.name === 'settings' ? <Settings busy={running} onChanged={check} />
             : view.name === 'job' && job
               ? <Progress job={job} onCancel={cancel} onDismiss={() => go({ name: 'new' })} onOpen={(id) => go({ name: 'project', id })} />
@@ -188,7 +188,7 @@ export default function App() {
       </main>
 
       <div className="dock glass">
-        <button aria-label="AI Video" data-tip="AI Video" onClick={() => setWin((w) => (w === 'hidden' ? 'open' : w))}><span className="appicon"><Clapperboard size={28} /></span><i /></button>
+        <button aria-label="Text to Video" data-tip="Text to Video" onClick={() => setWin((w) => (w === 'hidden' ? 'open' : w))}><span className="appicon"><Clapperboard size={28} /></span><i /></button>
         {projects.slice(0, 4).filter((p) => p.thumb).length > 0 && <hr />}
         {projects.slice(0, 4).filter((p) => p.thumb).map((p) => (
           <button key={p.id} aria-label={p.title} data-tip={p.title} onClick={() => go({ name: 'project', id: p.id })}><img src={p.thumb} alt="" /></button>

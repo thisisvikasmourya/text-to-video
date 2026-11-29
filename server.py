@@ -20,8 +20,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from ai_video import config, llm, providers
-from ai_video.images import photo_path
+from text_to_video import config, llm, providers
+from text_to_video.images import photo_path
 
 OUTPUT = config.ROOT / "output"
 ENV = config.ROOT / ".env"
@@ -36,7 +36,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 @app.middleware("http")
 async def only_our_page(request, call_next):
     # Other websites cannot send this header here without permission
-    if request.method not in ("GET", "HEAD") and request.headers.get("x-ai-video") != "1":
+    if request.method not in ("GET", "HEAD") and request.headers.get("x-text-to-video") != "1":
         return JSONResponse({"detail": "Forbidden"}, 403)
     return await call_next(request)
 
@@ -469,5 +469,5 @@ if DIST.is_dir():
     app.mount("/", StaticFiles(directory=DIST, html=True))
 
 if __name__ == "__main__":
-    print(f"AI Video: http://localhost:{PORT}")
+    print(f"Text to Video: http://localhost:{PORT}")
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

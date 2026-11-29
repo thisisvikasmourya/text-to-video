@@ -9,10 +9,10 @@ from pathlib import Path
 
 import requests
 
-from ai_video import config, llm
-from ai_video.images import get_photos
-from ai_video.render import render
-from ai_video.voice import make_voice
+from text_to_video import config, llm
+from text_to_video.images import get_photos
+from text_to_video.render import render
+from text_to_video.voice import make_voice
 
 
 def log(msg):

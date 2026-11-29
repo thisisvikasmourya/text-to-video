@@ -5,9 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 import server
-from ai_video import config
+from text_to_video import config
 
-OURS = {"x-ai-video": "1"}
+OURS = {"x-text-to-video": "1"}
 
 
 @pytest.fixture
@@ -64,14 +64,14 @@ def test_bad_keys_change_nothing(client):
 
 
 def test_settings_file_is_private(client, monkeypatch):
-    monkeypatch.setenv("AIVIDEO_TEST", "")
-    server.save_env("AIVIDEO_TEST", "value")
+    monkeypatch.setenv("TEXT_TO_VIDEO_TEST", "")
+    server.save_env("TEXT_TO_VIDEO_TEST", "value")
     assert stat.S_IMODE(server.ENV.stat().st_mode) == 0o600
 
 
 def test_saved_key_is_never_sent_to_the_page(client, monkeypatch):
     monkeypatch.setattr(config, "UNSPLASH_KEY", "unsplash-secret-key-9999")
-    monkeypatch.setenv("AIVIDEO_OPENAI_KEY", "openai-secret-key-8888")
+    monkeypatch.setenv("TEXT_TO_VIDEO_OPENAI_KEY", "openai-secret-key-8888")
     monkeypatch.setattr(server, "installed_models", lambda: [])
     monkeypatch.setattr(server, "online_models", lambda p: ([], ""))
     text = client.get("/api/settings").text

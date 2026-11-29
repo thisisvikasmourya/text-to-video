@@ -32,10 +32,10 @@ def split(ref):
 
 # Own names, so that a key exported in the shell for another program is never used
 def key_name(provider):
-    return f"AIVIDEO_{provider.upper()}_KEY"
+    return f"TEXT_TO_VIDEO_{provider.upper()}_KEY"
 
 
-URL_NAME = "AIVIDEO_CUSTOM_URL"
+URL_NAME = "TEXT_TO_VIDEO_CUSTOM_URL"
 
 
 def get_key(provider):
